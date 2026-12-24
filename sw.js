@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wayne-ent-v3';
+const CACHE_NAME = 'wayne-ent-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
