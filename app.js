@@ -1,7 +1,7 @@
 // Wayne Enterprises — Corporate Web App & PWA Controller
-// Owner / Executive Chairman: Engku Helmy (wayneenterprise.my)
+// Owner / Executive Chairman: Engku Helmy (wayneenterprises.my)
 
-const CONTACT_EMAIL = 'executive@wayneenterprise.my'; // Update with your preferred corporate email
+const CONTACT_EMAIL = 'executive@wayneenterprises.my'; // Update with your preferred corporate email
 const FORMSPREE_ENDPOINT = ''; // Optional: paste 'https://formspree.io/f/your-id' to enable direct form POST
 
 const TRANSLATIONS = {
@@ -20,7 +20,7 @@ const TRANSLATIONS = {
     'metrics.divisions': 'Divisyen Strategik',
     'metrics.shield': 'Perisai Siber Korporat',
     'metrics.uptime': 'Integriti SOC 24/7',
-    'metrics.ops': 'wayneenterprise.my',
+    'metrics.ops': 'wayneenterprises.my',
     'divisions.eyebrow': 'Ekosistem Konglomerat',
     'divisions.title': 'Divisyen Strategik Wayne',
     'divisions.lead': 'Lima teras operasi bersepadu yang memacu penyelidikan termaju, keselamatan digital, dan ketahanan infrastruktur bandar.',
@@ -120,7 +120,7 @@ const TRANSLATIONS = {
     'metrics.divisions': 'Strategic Divisions',
     'metrics.shield': 'Corporate Cyber Shield',
     'metrics.uptime': '24/7 SOC Integrity',
-    'metrics.ops': 'wayneenterprise.my',
+    'metrics.ops': 'wayneenterprises.my',
     'divisions.eyebrow': 'Conglomerate Ecosystem',
     'divisions.title': 'Wayne Strategic Divisions',
     'divisions.lead': 'Five integrated operating pillars advancing applied research, digital security, and resilient urban infrastructure.',
