@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0D12" />
+  <meta name="description" content="Wayne Enterprises — Konglomerat Teknologi, Applied Sciences, AI, IoT & Pertahanan Siber Korporat. Diterajui oleh Pengerusi Eksekutif Engku Helmy." />
+  <meta property="og:title" content="Wayne Enterprises | Engku Helmy" />
+  <meta property="og:description" content="Merangka Masa Depan Teknologi, Pertahanan & Ketahanan Bandar. Applied Sciences, Batcomputer AI, Gotham IoT & Wayne Cyber Defense." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wayneenterprise.my/" />
+  <meta property="og:image" content="https://wayneenterprise.my/assets/wayne-tower-hero.jpg" />
+
+  <title>Wayne Enterprises | Engku Helmy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D12',
+            slateDark: '#151922',
+            gold: '#C8A96A',
+            goldLight: '#E2C992',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans antialiased pb-20 md:pb-0 selection:bg-gold selection:text-obsidian">
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded border border-gold/60 flex items-center justify-center bg-obsidian font-display font-bold text-gold tracking-widest group-hover:border-goldLight transition">
+          W
+        </div>
+        <div>
+          <span class="font-display font-bold tracking-widest text-sm uppercase text-white block leading-none">Wayne Enterprises</span>
+          <span class="text-[10px] tracking-[0.22em] text-gold uppercase mt-0.5 block">Gotham Corporate</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-widest text-gray-300">
+        <a href="#divisions" class="nav-link hover:text-gold transition" data-i18n="nav.divisions">Divisyen</a>
+        <a href="#cyber" class="nav-link hover:text-gold transition" data-i18n="nav.cyber">Cyber Defense</a>
+        <a href="#archives" class="nav-link hover:text-gold transition" data-i18n="nav.archives">Arkib Projek</a>
+        <a href="#media" class="nav-link hover:text-gold transition" data-i18n="nav.media">Bilik Media</a>
+      </nav>
+
+      <!-- Right Actions: Language Toggle + PWA Install + CTA -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center rounded border border-gold/30 bg-obsidian/80 p-0.5 text-[11px] font-mono" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-ms" class="lang-btn active px-2 py-1 rounded-sm transition text-gray-300" data-lang="ms">BM</button>
+          <button type="button" id="lang-en" class="lang-btn px-2 py-1 rounded-sm transition text-gray-300" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" id="pwa-install-btn" class="hidden items-center gap-1.5 px-3 py-1.5 border border-gold/40 text-goldLight text-[11px] font-mono uppercase tracking-wider rounded hover:bg-gold/15 transition">
+          <span data-i18n="nav.install">Pasang App</span>
+        </button>
+
+        <a href="#signal" class="hidden sm:inline-flex items-center px-4 py-2 border border-gold text-gold hover:bg-gold hover:text-obsidian transition text-xs uppercase tracking-widest font-semibold rounded" data-i18n="nav.signal">
+          Hantar Isyarat
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section (Menara Wayne, Gotham City) -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-between overflow-hidden pt-20">
+      <!-- Background Image + Optional Video + Atmospheric Rain Canvas -->
+      <div class="absolute inset-0 z-0">
+        <img src="assets/wayne-tower-hero.jpg" alt="Menara Wayne, Gotham City" class="w-full h-full object-cover opacity-50 scale-[1.02]" />
+        <video id="hero-video" autoplay muted loop playsinline poster="assets/wayne-tower-hero.jpg" class="hidden absolute inset-0 w-full h-full object-cover opacity-45">
+          <source src="assets/hero-loop.mp4" type="video/mp4" />
+        </video>
+        <canvas id="rain-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45" aria-hidden="true"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-transparent to-obsidian/70"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 flex-1 flex items-center justify-center py-16">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel border-gold/30 mb-6">
+            <span class="w-2 h-2 rounded-full bg-gold status-dot"></span>
+            <p class="text-[11px] sm:text-xs font-mono uppercase tracking-[0.25em] text-gold" data-i18n="hero.badge">
+              Menara Wayne • Pengerusi Eksekutif: Engku Helmy
+            </p>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-6">
+            <span data-i18n="hero.titleStart">Merangka Masa Depan</span>
+            <span class="gold-gradient block sm:inline" data-i18n="hero.titleHighlight">Teknologi, Pertahanan &amp; Ketahanan Bandar.</span>
+          </h1>
+
+          <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero.subtitle">
+            Diterajui oleh Engku Helmy. Wayne Enterprises menggabungkan kejuruteraan taktikal, kecerdasan buatan (AI), rangkaian IoT pintar, dan perisai siber korporat bertaraf global.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#archives" class="w-full sm:w-auto px-8 py-3.5 bg-gold text-obsidian font-semibold uppercase tracking-widest text-xs rounded hover:bg-goldLight transition shadow-lg shadow-gold/10" data-i18n="hero.ctaPrimary">
+              Akses Arkib Projek
+            </a>
+            <a href="#signal" class="w-full sm:w-auto px-8 py-3.5 border border-gold/60 text-gold font-semibold uppercase tracking-widest text-xs rounded hover:bg-gold/10 transition" data-i18n="hero.ctaSecondary">
+              Hubungi Makmal
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Metrics Bar -->
+      <div class="relative z-10 border-t border-gold/15 bg-obsidian/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-5 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+          <div>
+            <p class="font-display text-2xl font-bold text-white">05</p>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-gold/80 mt-0.5" data-i18n="metrics.divisions">Divisyen Strategik</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-white">4-Tier</p>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-gold/80 mt-0.5" data-i18n="metrics.shield">Perisai Siber Korporat</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-white">99.99%</p>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-gold/80 mt-0.5" data-i18n="metrics.uptime">Integriti SOC 24/7</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-white">Global</p>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-gold/80 mt-0.5" data-i18n="metrics.ops">wayneenterprise.my</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Divisyen Utama -->
+    <section id="divisions" class="py-24 gotham-grid">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.3em] text-gold mb-2" data-i18n="divisions.eyebrow">Ekosistem Konglomerat</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="divisions.title">Divisyen Strategik Wayne</h2>
+          </div>
+          <p class="text-sm text-gray-400 max-w-md" data-i18n="divisions.lead">
+            Lima teras operasi bersepadu yang memacu penyelidikan termaju, keselamatan digital, dan ketahanan infrastruktur bandar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+          <!-- 01 -->
+          <article class="glass-panel glass-card p-7 rounded-xl md:col-span-2 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs text-gold font-mono tracking-wider">01 / R&amp;D</span>
+              <svg class="w-5 h-5 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" /></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3" data-i18n="divisions.d1.title">WayneTech &amp; Applied Sciences</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="divisions.d1.desc">
+              Penyelidikan bahan komposit berprestasi tinggi, prototaip taktikal, dan kejuruteraan mobiliti masa depan.
+            </p>
+          </article>
+
+          <!-- 02 -->
+          <article class="glass-panel glass-card p-7 rounded-xl md:col-span-2 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs text-gold font-mono tracking-wider">02 / AI CORE</span>
+              <svg class="w-5 h-5 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3" data-i18n="divisions.d2.title">Batcomputer &amp; Teras AI Wayne</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="divisions.d2.desc">
+              Analitik forensik masa nyata, pemodelan ancaman, automasi operasi, dan sistem sokongan keputusan korporat.
+            </p>
+          </article>
+
+          <!-- 03 -->
+          <article class="glass-panel glass-card p-7 rounded-xl md:col-span-2 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs text-gold font-mono tracking-wider">03 / IOT</span>
+              <svg class="w-5 h-5 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z" /></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3" data-i18n="divisions.d3.title">Rangkaian Sensor &amp; Telemetri Gotham</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="divisions.d3.desc">
+              Infrastruktur bandar pintar, pengangkutan bersepadu, dan sistem amaran awal berpandukan telemetri masa nyata.
+            </p>
+          </article>
+
+          <!-- 04 -->
+          <article class="glass-panel glass-card p-7 rounded-xl md:col-span-3 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs text-gold font-mono tracking-wider">04 / CYBER DEFENSE</span>
+              <svg class="w-5 h-5 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3" data-i18n="divisions.d4.title">Wayne Cyber Defense &amp; Kriptografi</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="divisions.d4.desc">
+              Perisai siber korporat 4 lapisan yang merangkumi pengukuhan pelayan, tadbir urus kriptografi, perlindungan AI, dan keselamatan rangkaian IoT.
+            </p>
+          </article>
+
+          <!-- 05 -->
+          <article class="glass-panel glass-card p-7 rounded-xl md:col-span-3 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs text-gold font-mono tracking-wider">05 / LEGASI</span>
+              <svg class="w-5 h-5 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" /></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3" data-i18n="divisions.d5.title">Wayne Foundation</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="divisions.d5.desc">
+              Inisiatif kelestarian, pemulihan komuniti bandar, biasiswa kejuruteraan, dan dana penyelidikan sains terbuka.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Wayne Cyber Defense (Corporate Security) -->
+    <section id="cyber" class="py-24 bg-slateDark/65 border-y border-gold/15">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 reveal">
+            <p class="text-xs font-mono uppercase tracking-[0.3em] text-gold mb-2" data-i18n="cyber.eyebrow">Wayne Cyber Defense</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-5" data-i18n="cyber.title">Perisai Siber Korporat 4 Lapisan</h2>
+            <p class="text-gray-300 text-sm sm:text-base mb-8 leading-relaxed" data-i18n="cyber.lead">
+              Melindungi aset digital kritikal, infrastruktur pelayan, dan integriti rangkaian daripada ancaman siber moden melalui seni bina keselamatan berlapis.
+            </p>
+
+            <ul class="space-y-4 text-sm text-gray-300">
+              <li class="glass-panel p-4 rounded-xl flex items-start gap-3.5">
+                <span class="text-gold font-mono font-bold shrink-0">[01]</span>
+                <div>
+                  <strong class="text-white block mb-0.5" data-i18n="cyber.l1.title">Pengukuhan Infrastruktur &amp; Pelayan</strong>
+                  <span class="text-gray-400" data-i18n="cyber.l1.desc">Pertahanan aktif terhadap pencerobohan rangkaian, mitigasi DDoS berskala besar, dan pengasingan zero-trust.</span>
+                </div>
+              </li>
+              <li class="glass-panel p-4 rounded-xl flex items-start gap-3.5">
+                <span class="text-gold font-mono font-bold shrink-0">[02]</span>
+                <div>
+                  <strong class="text-white block mb-0.5" data-i18n="cyber.l2.title">Kriptografi &amp; Tadbir Urus Data</strong>
+                  <span class="text-gray-400" data-i18n="cyber.l2.desc">Penyulitan hujung-ke-hujung (AES-256 / Post-Quantum Ready) dan pengesahan integriti data korporat.</span>
+                </div>
+              </li>
+              <li class="glass-panel p-4 rounded-xl flex items-start gap-3.5">
+                <span class="text-gold font-mono font-bold shrink-0">[03]</span>
+                <div>
+                  <strong class="text-white block mb-0.5" data-i18n="cyber.l3.title">Perlindungan AI &amp; Ejen Autonomi</strong>
+                  <span class="text-gray-400" data-i18n="cyber.l3.desc">Kawalan akses API ketat, pengesanan suntikan prompt, dan pemantauan anomali masa nyata pada teras Batcomputer.</span>
+                </div>
+              </li>
+              <li class="glass-panel p-4 rounded-xl flex items-start gap-3.5">
+                <span class="text-gold font-mono font-bold shrink-0">[04]</span>
+                <div>
+                  <strong class="text-white block mb-0.5" data-i18n="cyber.l4.title">Keselamatan Rangkaian IoT</strong>
+                  <span class="text-gray-400" data-i18n="cyber.l4.desc">Pengasingan segmen rangkaian sensor bandar pintar bagi memastikan sifar ketirisan telemetri.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-6 reveal">
+            <div class="glass-panel rounded-2xl overflow-hidden border border-gold/30 shadow-2xl">
+              <div class="relative">
+                <img src="assets/cyber-defense-ops.jpg" alt="Pusat Operasi Keselamatan Siber Wayne Enterprises" loading="lazy" class="w-full h-72 sm:h-96 object-cover" />
+                <div class="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded bg-obsidian/85 border border-gold/40 text-[11px] font-mono text-gold">
+                  <span class="w-2 h-2 rounded-full bg-gold status-dot"></span>
+                  <span>SOC LIVE // GOTHAM NODE</span>
+                </div>
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span class="text-gold uppercase tracking-wider" data-i18n="cyber.status">STATUS SISTEM: OPTIMAL // ENKRIPSI AKTIF</span>
+                  <span id="soc-clock" class="text-gray-400">--:--:-- UTC</span>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed" data-i18n="cyber.socDesc">
+                  Pusat Operasi Keselamatan (SOC) Wayne Enterprises memantau integriti rangkaian 24/7 dengan tindak balas insiden automatik.
+                </p>
+                <div class="grid grid-cols-3 gap-3 pt-2 border-t border-white/10 text-center">
+                  <div class="bg-obsidian/60 rounded-lg p-2.5">
+                    <p class="text-xs font-mono text-gold">AES-256</p>
+                    <p class="text-[10px] text-gray-400 uppercase mt-0.5" data-i18n="cyber.m1">Kriptografi</p>
+                  </div>
+                  <div class="bg-obsidian/60 rounded-lg p-2.5">
+                    <p class="text-xs font-mono text-gold">ZERO-TRUST</p>
+                    <p class="text-[10px] text-gray-400 uppercase mt-0.5" data-i18n="cyber.m2">Akses Rangkaian</p>
+                  </div>
+                  <div class="bg-obsidian/60 rounded-lg p-2.5">
+                    <p class="text-xs font-mono text-gold">24/7 SOC</p>
+                    <p class="text-[10px] text-gray-400 uppercase mt-0.5" data-i18n="cyber.m3">Pemantauan</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Arkib Projek Ikonik (The Dark Knight Archives) -->
+    <section id="archives" class="py-24 gotham-grid">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 reveal">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.3em] text-gold mb-2" data-i18n="archives.eyebrow">Fail Sulit Applied Sciences</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="archives.title">Arkib Projek Ikonik</h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Archive Filters">
+            <button type="button" class="filter-btn active px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-gold/30 text-gray-300 hover:border-gold transition" data-filter="all" data-i18n="archives.fAll">Semua</button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-gold/30 text-gray-300 hover:border-gold transition" data-filter="applied" data-i18n="archives.fApplied">Applied Sciences</button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-gold/30 text-gray-300 hover:border-gold transition" data-filter="iot" data-i18n="archives.fIot">IoT &amp; Sonar</button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-gold/30 text-gray-300 hover:border-gold transition" data-filter="energy" data-i18n="archives.fEnergy">Tenaga &amp; Aeroangkasa</button>
+          </div>
+        </div>
+
+        <div id="archives-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Tumbler -->
+          <article class="archive-card glass-panel glass-card p-6 rounded-xl flex flex-col justify-between reveal" data-category="applied" data-project="tumbler">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-gold/15 text-gold">KOD: TUMBLER-01</span>
+                <span class="text-[10px] font-mono uppercase text-gray-400">Applied Sciences</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mt-4 mb-2" data-i18n="projects.tumbler.title">Project Tumbler</h3>
+              <p class="text-sm text-gray-400 leading-relaxed" data-i18n="projects.tumbler.desc">
+                Kenderaan taktikal berperisai dengan sistem lompatan enjin jet dan keupayaan mod senyap (stealth) untuk operasi kritikal.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[11px] text-gold/80 font-mono" data-i18n="projects.tumbler.status">PROTOTIP AKTIF</span>
+              <button type="button" class="open-dossier text-xs font-mono text-white hover:text-gold transition uppercase tracking-wider" data-project="tumbler" data-i18n="archives.viewDossier">Lihat Dossier →</button>
+            </div>
+          </article>
+
+          <!-- Sonar -->
+          <article class="archive-card glass-panel glass-card p-6 rounded-xl flex flex-col justify-between reveal" data-category="iot" data-project="sonar">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-gold/15 text-gold">KOD: SONAR-NET</span>
+                <span class="text-[10px] font-mono uppercase text-gray-400">Applied Sciences / IoT</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mt-4 mb-2" data-i18n="projects.sonar.title">Project Sonar</h3>
+              <p class="text-sm text-gray-400 leading-relaxed" data-i18n="projects.sonar.desc">
+                Rangkaian pemetaan akustik frekuensi tinggi yang menjana visualisasi 3D masa nyata untuk pemantauan taktikal.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[11px] text-gold/80 font-mono" data-i18n="projects.sonar.status">DIAWASI KETAT</span>
+              <button type="button" class="open-dossier text-xs font-mono text-white hover:text-gold transition uppercase tracking-wider" data-project="sonar" data-i18n="archives.viewDossier">Lihat Dossier →</button>
+            </div>
+          </article>
+
+          <!-- Clean Fusion -->
+          <article class="archive-card glass-panel glass-card p-6 rounded-xl flex flex-col justify-between reveal" data-category="energy" data-project="fusion">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-gold/15 text-gold">KOD: FUSION-CORE</span>
+                <span class="text-[10px] font-mono uppercase text-gray-400">Wayne Energy</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mt-4 mb-2" data-i18n="projects.fusion.title">Clean Fusion Reactor</h3>
+              <p class="text-sm text-gray-400 leading-relaxed" data-i18n="projects.fusion.desc">
+                Reaktor tenaga bersih tanpa pelepasan karbon yang direka untuk membekalkan kuasa mampan berskala bandar.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[11px] text-gold/80 font-mono" data-i18n="projects.fusion.status">PENYELIDIKAN TENAGA</span>
+              <button type="button" class="open-dossier text-xs font-mono text-white hover:text-gold transition uppercase tracking-wider" data-project="fusion" data-i18n="archives.viewDossier">Lihat Dossier →</button>
+            </div>
+          </article>
+
+          <!-- Memory Cloth -->
+          <article class="archive-card glass-panel glass-card p-6 rounded-xl flex flex-col justify-between reveal" data-category="applied" data-project="memcloth">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-gold/15 text-gold">KOD: MEM-CLOTH</span>
+                <span class="text-[10px] font-mono uppercase text-gray-400">WayneTech</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mt-4 mb-2" data-i18n="projects.memcloth.title">Memory Cloth &amp; Kevlar Bi-Weave</h3>
+              <p class="text-sm text-gray-400 leading-relaxed" data-i18n="projects.memcloth.desc">
+                Fabrik pintar berpandukan arus elektrik yang membentuk struktur tegar aerodinamik serta perisai ringan kalis impak.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[11px] text-gold/80 font-mono" data-i18n="projects.memcloth.status">SEDIA PENGELUARAN</span>
+              <button type="button" class="open-dossier text-xs font-mono text-white hover:text-gold transition uppercase tracking-wider" data-project="memcloth" data-i18n="archives.viewDossier">Lihat Dossier →</button>
+            </div>
+          </article>
+
+          <!-- The Bat -->
+          <article class="archive-card glass-panel glass-card p-6 rounded-xl flex flex-col justify-between reveal" data-category="energy" data-project="thebat">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-gold/15 text-gold">KOD: VTOL-BAT</span>
+                <span class="text-[10px] font-mono uppercase text-gray-400">Wayne Aerospace</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mt-4 mb-2" data-i18n="projects.thebat.title">The Bat (Aerospace VTOL)</h3>
+              <p class="text-sm text-gray-400 leading-relaxed" data-i18n="projects.thebat.desc">
+                Pesawat mikro-taktikal berlepas menegak (VTOL) yang direka khusus untuk kelincahan tinggi di ruang udara bandar padat.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[11px] text-gold/80 font-mono" data-i18n="projects.thebat.status">UJIAN PENERBANGAN</span>
+              <button type="button" class="open-dossier text-xs font-mono text-white hover:text-gold transition uppercase tracking-wider" data-project="thebat" data-i18n="archives.viewDossier">Lihat Dossier →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bilik Media (Media Room & Facilities) -->
+    <section id="media" class="py-24 bg-slateDark/45 border-t border-gold/15">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.3em] text-gold mb-2" data-i18n="media.eyebrow">Galeri Fasiliti &amp; Korporat</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="media.title">Bilik Media Wayne</h2>
+          </div>
+          <p class="text-sm text-gray-400 max-w-md" data-i18n="media.lead">
+            Akses visual rasmi ibu pejabat Menara Wayne, makmal penyelidikan Applied Sciences, dan pusat operasi siber korporat.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <figure class="glass-panel glass-card rounded-xl overflow-hidden cursor-pointer media-lightbox-trigger reveal" data-src="assets/wayne-tower-hero.jpg" data-caption-ms="Menara Wayne — Ibu Pejabat Korporat Neo-Gotik, Gotham City" data-caption-en="Wayne Tower — Neo-Gothic Corporate Headquarters, Gotham City">
+            <img src="assets/wayne-tower-hero.jpg" alt="Menara Wayne" loading="lazy" class="w-full h-56 object-cover hover:scale-105 transition duration-500" />
+            <figcaption class="p-5">
+              <p class="text-[11px] font-mono text-gold uppercase tracking-wider">HQ-01 // GOTHAM</p>
+              <h3 class="font-display font-bold text-white mt-1" data-i18n="media.m1.title">Menara Wayne (HQ)</h3>
+              <p class="text-xs text-gray-400 mt-1" data-i18n="media.m1.desc">Pusat pentadbiran eksekutif dan ibu pejabat strategik global.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="glass-panel glass-card rounded-xl overflow-hidden cursor-pointer media-lightbox-trigger reveal" data-src="assets/waynetech-lab.jpg" data-caption-ms="Makmal R&D WayneTech Applied Sciences — Paparan Holografik & Prototaip" data-caption-en="WayneTech Applied Sciences R&D Lab — Holographic Telemetry & Prototypes">
+            <img src="assets/waynetech-lab.jpg" alt="Makmal R&D WayneTech" loading="lazy" class="w-full h-56 object-cover hover:scale-105 transition duration-500" />
+            <figcaption class="p-5">
+              <p class="text-[11px] font-mono text-gold uppercase tracking-wider">LAB-02 // APPLIED SCIENCES</p>
+              <h3 class="font-display font-bold text-white mt-1" data-i18n="media.m2.title">Makmal R&amp;D WayneTech</h3>
+              <p class="text-xs text-gray-400 mt-1" data-i18n="media.m2.desc">Pembangunan bahan komposit, turbin aeroangkasa, dan prototaip taktikal.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="glass-panel glass-card rounded-xl overflow-hidden cursor-pointer media-lightbox-trigger reveal" data-src="assets/cyber-defense-ops.jpg" data-caption-ms="Pusat Operasi Keselamatan Siber (SOC) Berinspirasikan Batcomputer" data-caption-en="Batcomputer-Inspired Security Operations Center (SOC)">
+            <img src="assets/cyber-defense-ops.jpg" alt="Pusat Operasi Keselamatan Siber" loading="lazy" class="w-full h-56 object-cover hover:scale-105 transition duration-500" />
+            <figcaption class="p-5">
+              <p class="text-[11px] font-mono text-gold uppercase tracking-wider">SOC-03 // CYBER DEFENSE</p>
+              <h3 class="font-display font-bold text-white mt-1" data-i18n="media.m3.title">Pusat Operasi Siber (SOC)</h3>
+              <p class="text-xs text-gray-400 mt-1" data-i18n="media.m3.desc">Pemantauan ancaman siber dan integriti kriptografi masa nyata.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Hubungi (The Signal) -->
+    <section id="signal" class="py-24 bg-obsidian border-t border-gold/15 gotham-grid">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-10 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.3em] text-gold mb-2" data-i18n="signal.eyebrow">Komunikasi Sulit</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="signal.title">Hantar Isyarat (The Signal)</h2>
+          <p class="text-gray-400 text-sm max-w-xl mx-auto" data-i18n="signal.lead">
+            Hubungi pejabat Pengerusi Eksekutif, Engku Helmy, untuk rundingan teknologi, keselamatan siber, atau kerjasama strategik.
+          </p>
+        </div>
+
+        <form id="signal-form" class="glass-panel p-6 sm:p-8 rounded-2xl text-left space-y-5 reveal">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="sig-name" class="block text-xs font-mono uppercase tracking-widest text-gold mb-2" data-i18n="signal.nameLabel">Nama / Organisasi</label>
+              <input id="sig-name" name="name" type="text" required placeholder="Contoh: Lucius Fox / Gotham Tech" data-i18n-placeholder="signal.namePlaceholder" class="w-full px-4 py-3 rounded bg-obsidian/90 border border-white/15 text-white text-sm focus:outline-none focus:border-gold transition" />
+            </div>
+            <div>
+              <label for="sig-email" class="block text-xs font-mono uppercase tracking-widest text-gold mb-2" data-i18n="signal.emailLabel">E-mel Korporat</label>
+              <input id="sig-email" name="email" type="email" required placeholder="nama@organisasi.com" data-i18n-placeholder="signal.emailPlaceholder" class="w-full px-4 py-3 rounded bg-obsidian/90 border border-white/15 text-white text-sm focus:outline-none focus:border-gold transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="sig-division" class="block text-xs font-mono uppercase tracking-widest text-gold mb-2" data-i18n="signal.divisionLabel">Divisyen Sasaran</label>
+            <select id="sig-division" name="division" class="w-full px-4 py-3 rounded bg-obsidian/90 border border-white/15 text-white text-sm focus:outline-none focus:border-gold transition">
+              <option value="Executive Office (Engku Helmy)">Pejabat Eksekutif (Engku Helmy)</option>
+              <option value="WayneTech & Applied Sciences">WayneTech &amp; Applied Sciences</option>
+              <option value="Batcomputer & AI Core">Batcomputer &amp; Teras AI Wayne</option>
+              <option value="Wayne Cyber Defense">Wayne Cyber Defense &amp; Kriptografi</option>
+              <option value="Gotham IoT & Telemetry">Rangkaian Sensor &amp; Telemetri Gotham</option>
+              <option value="Wayne Foundation">Wayne Foundation</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sig-message" class="block text-xs font-mono uppercase tracking-widest text-gold mb-2" data-i18n="signal.msgLabel">Mesej / Taklimat Misi</label>
+            <textarea id="sig-message" name="message" rows="4" required placeholder="Nyatakan keperluan teknologi, pertahanan siber, atau cadangan kerjasama anda..." data-i18n-placeholder="signal.msgPlaceholder" class="w-full px-4 py-3 rounded bg-obsidian/90 border border-white/15 text-white text-sm focus:outline-none focus:border-gold transition"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-gold text-obsidian font-bold uppercase tracking-widest text-xs rounded hover:bg-goldLight transition shadow-lg shadow-gold/10" data-i18n="signal.submit">
+            Aktifkan Isyarat
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-obsidian border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded border border-gold/50 flex items-center justify-center font-display font-bold text-gold text-xs">W</span>
+        <span data-i18n="footer.copy">&copy; 2026 Wayne Enterprises. Diterajui oleh Engku Helmy. Hak Cipta Terpelihara.</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-[11px] uppercase tracking-wider">
+        <a href="https://wayneenterprise.my" class="hover:text-gold transition">wayneenterprise.my</a>
+        <span class="text-gold/40">•</span>
+        <a href="#hero" class="hover:text-gold transition" data-i18n="footer.top">Ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar (PWA Thumb-Friendly) -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-panel border-t border-gold/25 flex justify-around items-center h-16 px-1 text-[10px] uppercase tracking-wider text-gray-300">
+    <a href="#hero" class="mobile-nav-link flex flex-col items-center gap-1 hover:text-gold py-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" /></svg>
+      <span data-i18n="mobile.home">Utama</span>
+    </a>
+    <a href="#divisions" class="mobile-nav-link flex flex-col items-center gap-1 hover:text-gold py-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+      <span data-i18n="mobile.divisions">Divisyen</span>
+    </a>
+    <a href="#cyber" class="mobile-nav-link flex flex-col items-center gap-1 hover:text-gold py-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
+      <span data-i18n="mobile.cyber">Siber</span>
+    </a>
+    <a href="#archives" class="mobile-nav-link flex flex-col items-center gap-1 hover:text-gold py-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+      <span data-i18n="mobile.archives">Arkib</span>
+    </a>
+    <a href="#signal" class="mobile-nav-link flex flex-col items-center gap-1 text-gold font-semibold py-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" /></svg>
+      <span data-i18n="mobile.signal">Isyarat</span>
+    </a>
+  </nav>
+
+  <!-- Project Dossier Modal -->
+  <div id="dossier-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+    <div class="glass-panel border-gold/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+      <button type="button" id="close-dossier" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded border border-white/15 text-gray-400 hover:text-gold hover:border-gold flex items-center justify-center transition">✕</button>
+      <p id="dossier-code" class="text-xs font-mono text-gold uppercase tracking-widest mb-2"></p>
+      <h3 id="dossier-title" class="font-display text-2xl font-bold text-white mb-3"></h3>
+      <p id="dossier-summary" class="text-sm text-gray-300 leading-relaxed mb-5"></p>
+      <div id="dossier-specs" class="space-y-2.5 border-t border-white/10 pt-4 text-xs font-mono"></div>
+    </div>
+  </div>
+
+  <!-- Signal Confirmation Modal -->
+  <div id="signal-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="signal-modal-title">
+    <div class="glass-panel border-gold/50 rounded-2xl max-w-md w-full p-6 sm:p-8 relative text-center shadow-2xl">
+      <button type="button" id="close-signal-modal" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded border border-white/15 text-gray-400 hover:text-gold hover:border-gold flex items-center justify-center transition">✕</button>
+      <div class="w-12 h-12 mx-auto rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center text-gold mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+      </div>
+      <p class="text-[11px] font-mono uppercase tracking-[0.25em] text-gold mb-1" data-i18n="modal.signalTag">TRANSMISI DISULITKAN</p>
+      <h3 id="signal-modal-title" class="font-display text-2xl font-bold text-white mb-2" data-i18n="modal.signalTitle">Isyarat Diterima</h3>
+      <p class="text-sm text-gray-300 mb-4" data-i18n="modal.signalDesc">
+        Taklimat anda telah direkodkan untuk Pejabat Pengerusi Eksekutif, Engku Helmy.
+      </p>
+      <p class="text-xs font-mono bg-obsidian/80 border border-gold/25 rounded py-2 px-3 text-gold mb-6">
+        REF: <span id="signal-ref">WYN-2026-0000</span>
+      </p>
+      <div class="flex flex-col gap-2.5">
+        <a id="signal-mailto-link" href="#" class="w-full py-3 bg-gold text-obsidian font-bold uppercase tracking-widest text-xs rounded hover:bg-goldLight transition" data-i18n="modal.mailtoBtn">
+          Hantar Terus Melalui E-mel (mailto)
+        </a>
+        <button type="button" id="dismiss-signal-modal" class="w-full py-2.5 border border-white/15 text-gray-300 text-xs uppercase tracking-widest rounded hover:border-gold hover:text-gold transition" data-i18n="modal.closeBtn">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="max-w-4xl w-full relative">
+      <button type="button" id="close-lightbox" aria-label="Close" class="absolute -top-11 right-0 w-9 h-9 rounded border border-gold/40 bg-obsidian text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition">✕</button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-xl border border-gold/30 shadow-2xl" />
+      <p id="lightbox-caption" class="text-center text-xs font-mono text-gold mt-3"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
